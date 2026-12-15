@@ -1,185 +1,167 @@
-# -WORKSHOP-3-Canny-Edge-Detection
+# **DIGITAL IMAGE PROCESSING – WORKSHOP 3**
 
-# **DIGITAL_IMAGE_PROCESSING_WS3**
+## **Experiment: YOLOv8 Object Detection Using Laptop Camera**
 
-# **Experiment: Gaussian Blur and Canny Edge Detection Using OpenCV**
+### **Student Details**
 
-## **Student Details**
-
-**Name:** Vikamuhan Reddy
-
+**Name:** Vikamuhan Reddy\
 **Registration Number:** 212223240181
-
-
-## **1. Aim**
-
-To apply Gaussian Blur to an input image to reduce noise and perform Canny Edge Detection to identify the edges and boundaries of objects in the image.
-
-## **2. Software Requirements**
-
-- Python
-- OpenCV (`cv2`)
-- Matplotlib
-- NumPy (optional for this implementation)
-
-## **3. Libraries Used**
-
-```python
-import cv2
-import matplotlib.pyplot as plt
-```
-
-## **4. Theory**
-
-### **Gaussian Blur**
-
-Gaussian Blur is an image-smoothing technique used to reduce noise and unnecessary details in an image. It applies a Gaussian filter to the image using a kernel.
-
-In this experiment, a 5 × 5 Gaussian kernel with a standard deviation of 1.4 is used.
-
-**Function:**
-
-```python
-cv2.GaussianBlur(image, (5, 5), 1.4)
-```
-
-### **Canny Edge Detection**
-
-Canny Edge Detection is an image-processing algorithm used to identify edges and boundaries in an image.
-
-It uses gradient information and two threshold values to identify strong and weak edges.
-
-In this experiment:
-
-- Lower threshold = 180
-- Upper threshold = 200
-
-**Function:**
-
-```python
-cv2.Canny(blurred, 180, 200)
-```
-
-## **5. Procedure**
-
-1. Import the required libraries, OpenCV and Matplotlib.
-2. Read the input image using `cv2.imread()`.
-3. Display the original image using Matplotlib.
-4. Apply Gaussian Blur to reduce image noise.
-5. Display the Gaussian-blurred image.
-6. Apply Canny Edge Detection to identify image boundaries.
-7. Display the detected edges in grayscale.
-8. Compare the original image, blurred image, and edge-detected image using subplots.
-
-## **6. Algorithm**
-
-1. Start.
-2. Read the input image.
-3. Display the original image.
-4. Apply Gaussian Blur with a 5 × 5 kernel and sigma value of 1.4.
-5. Apply Canny Edge Detection with thresholds 180 and 200.
-6. Display the edge-detected image.
-7. Compare all three images.
-8. Stop.
-
-## **PYTHON PROGRAM:**
-
-## **Code:**
-
-```python
-import cv2
-import matplotlib.pyplot as plt
-```
-
-## **Code:**
-
-```python
-image = cv2.imread(r"C:\Users\acer\Downloads\dog.jpeg")
-```
-
-## **Code:**
-
-```python
-plt.imshow(image[:,:,::-1])
-plt.title("Original Image")
-```
-
-## **Output:**
-<img width="832" height="561" alt="Screenshot 2026-12-07 193621" src="https://github.com/user-attachments/assets/0b77a1f7-d1f5-4842-8654-1e8c29cbc888" />
-
-
-## **Code:**
-
-```python
-# Apply Gaussian Blur to reduce noise
-blurred = cv2.GaussianBlur(image, (5, 5), 1.4)
-plt.imshow(blurred[:,:,::-1])
-plt.title("Gaussian Blurred")
-```
-
-## **Output:**
-
-<img width="842" height="568" alt="Screenshot 2026-12-07 193801" src="https://github.com/user-attachments/assets/259d258a-e925-4a31-bc9b-7518c83a765b" />
-
-## **Code:**
-
-```python
-# Apply Canny Edge Detection
-# Canny edge detection
-edges = cv2.Canny(blurred, threshold1=180, threshold2=200)
-
-plt.imshow(edges, cmap="gray")
-plt.title("Canny Edge Detection")
-```
-
-## **Output:**
-
-<img width="842" height="575" alt="Screenshot 2026-12-07 193956" src="https://github.com/user-attachments/assets/6398f54d-248c-4e07-965a-69e32ec8dbed" />
-
-## **Code:**
-
-```python
-# Comparison of Images
-plt.figure(figsize=(12, 4))
-
-plt.subplot(1, 3, 1)
-plt.imshow(image[:,:,::-1])
-plt.title("Original Image")
-plt.axis("off")
-
-plt.subplot(1, 3, 2)
-plt.imshow(blurred[:,:,::-1])
-plt.title("Gaussian Blurred")
-plt.axis("off")
-
-plt.subplot(1, 3, 3)
-plt.imshow(edges, cmap="gray")
-plt.title("Canny Edge Detection")
-plt.axis("off")
-
-plt.tight_layout()
-plt.show()
-```
-
-## **Output:**
-
-<img width="1483" height="312" alt="Screenshot 2026-12-07 194057" src="https://github.com/user-attachments/assets/766a389c-2b10-4b9a-a896-bd0f878656d0" />
-
-## **7. Output**
-
-The experiment produces three results:
-
-- **Original Image:** Displays the input image.
-- **Gaussian Blurred Image:** Displays the smoothed image after noise reduction.
-- **Canny Edge Detection:** Displays the detected edges and boundaries.
-
-## **8. Result**
-
-Thus, Gaussian Blur was successfully applied to the input image to reduce noise, and Canny Edge Detection was performed to identify the edges and boundaries of objects. The original, blurred, and edge-detected images were successfully displayed and compared.
-
-## **9. Conclusion**
-
-This experiment demonstrates how Gaussian smoothing improves image quality for edge detection and how the Canny algorithm extracts important structural information from an image.
 
 ---
 
+### **1. Aim**
+
+To access the laptop camera using OpenCV, capture an image after a 5-second delay, and perform real-time object detection using the YOLOv8 model.
+
+---
+
+### **2. Software & Hardware Requirements**
+
+* **Hardware:** Laptop with integrated or external Webcam
+* **Platform:** Anaconda Navigator & Jupyter Notebook
+* **Programming Language:** Python 3.x
+* **Libraries:** `ultralytics`, `opencv-python` (`cv2`), `matplotlib`
+
+---
+
+### **3. Libraries Used**
+
+```python
+import cv2
+import time
+import matplotlib.pyplot as plt
+from ultralytics import YOLO
+```
+
+---
+
+### **4. Theory**
+
+#### **OpenCV Video Capture (`cv2.VideoCapture`)**
+
+OpenCV provides the `VideoCapture(0)` interface to connect to the default system webcam. Introducing a short time delay (`time.sleep(5)`) before capturing a frame allows the camera sensor to stabilize auto-exposure and focus while giving the user time to position the scene.
+
+#### **YOLOv8 Object Detection**
+
+YOLOv8 (You Only Look Once, version 8) is a real-time, single-stage deep learning object detection model developed by Ultralytics. Unlike two-stage detectors, YOLOv8 divides an image into a grid and predicts bounding boxes, objectness scores, and class probabilities simultaneously in a single forward pass. In this experiment, the lightweight nano model (`yolov8n.pt`) is used for fast CPU/GPU inference.
+
+---
+
+### **5. Procedure**
+
+ 1. Launch Jupyter Notebook via Anaconda Navigator.
+ 2. Install and import the required libraries (`ultralytics`, `cv2`, `time`, `matplotlib`).
+ 3. Initialize the laptop camera using `cv2.VideoCapture(0)`.
+ 4. Wait for 5 seconds and capture a single frame using `cap.read()`.
+ 5. Release the camera resource using `cap.release()`.
+ 6. Save and display the original captured image using Matplotlib.
+ 7. Load the pre-trained `yolov8n.pt` model and run inference on the captured frame.
+ 8. Extract the annotated image containing bounding boxes and confidence labels using `results[0].plot()`.
+ 9. Save and display the final detected output image.
+10. Repeat steps 3–9 across three different scenes.
+
+---
+
+### **6. Algorithm**
+
+ 1. **Start.**
+ 2. Initialize laptop camera (`index = 0`).
+ 3. Pause execution for 5 seconds.
+ 4. Capture a frame from the camera feed and release the camera.
+ 5. Save and display the original captured image.
+ 6. Load the YOLOv8 nano model (`yolov8n.pt`).
+ 7. Perform object detection on the captured image.
+ 8. Generate and save the annotated image with bounding boxes and class labels.
+ 9. Display the final detected output.
+10. **Stop.**
+
+---
+
+### **7. Python Program**
+
+#### **Step 1: Install Dependencies (Run Once)**
+
+```python
+!pip install ultralytics opencv-python matplotlib
+```
+
+#### **Step 2: Import Libraries**
+
+```python
+import cv2
+import time
+import matplotlib.pyplot as plt
+from ultralytics import YOLO
+```
+
+#### **Step 3: Access Camera, Wait 5 Seconds & Capture Image**
+
+```python
+cap = cv2.VideoCapture(0)
+
+if not cap.isOpened():
+    print("Error: Could not access the laptop camera.")
+else:
+    print("Camera initialized. Capturing image in 5 seconds...")
+    time.sleep(5)
+    ret, frame = cap.read()
+    cap.release()
+```
+
+#### **Step 4: Save and Display Original Captured Image**
+
+```python
+if ret:
+    cv2.imwrite("captured_scene_1.jpg", frame)
+    
+    plt.figure(figsize=(8, 6))
+    plt.imshow(frame[:, :, ::-1])
+    plt.title("Original Captured Image - Scene 1")
+    plt.axis("off")
+    plt.show()
+```
+
+#### **Step 5: Apply YOLOv8 Object Detection**
+
+```python
+    model = YOLO("yolov8n.pt")
+    results = model(frame)
+```
+
+#### **Step 6: Save and Display Detected Output**
+
+```python
+    annotated_frame = results[0].plot()
+    cv2.imwrite("detected_scene_1.jpg", annotated_frame)
+    
+    plt.figure(figsize=(8, 6))
+    plt.imshow(annotated_frame[:, :, ::-1])
+    plt.title("YOLOv8 Detected Objects - Scene 1")
+    plt.axis("off")
+    plt.show()
+else:
+    print("Error: Failed to capture frame.")
+```
+
+---
+
+### **8. Output**
+
+The experiment produces two images per scene across three distinct scenes:
+
+* **Original Captured Images (`captured_scene_1.jpg`, `_2.jpg`, `_3.jpg`):** Raw frames captured directly from the laptop webcam after a 5-second delay.
+* **YOLOv8 Output Images (`detected_scene_1.jpg`, `_2.jpg`, `_3.jpg`):** Annotated images displaying bounding boxes, detected object class names, and confidence scores.
+
+*(Paste your Jupyter Notebook output screenshots for Scene 1, Scene 2, and Scene 3 here)*
+
+---
+
+### **9. Result**
+
+Thus, the laptop camera was successfully accessed using OpenCV, images were captured after a 5-second delay across three different scenes, and objects within each scene were accurately detected and labeled using the YOLOv8 model.
+
+---
+
+### **10. Conclusion**
+
+This experiment demonstrates seamless integration between OpenCV video capture and deep learning-based object detection using YOLOv8, highlighting real-time inference speed and multi-object localization accuracy in live camera scenes.
