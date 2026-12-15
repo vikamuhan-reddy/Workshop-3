@@ -149,19 +149,19 @@ else:
 
 #### **Output 1:**
 
-!\[Output 1\](file:///C:/Users/vikam/Downloads/op1.png)
+![Output 1](./op1.png)
 
 #### **Output 2:**
 
-!\[Output 2\](file:///C:/Users/vikam/Downloads/op2.png)
+![Output 2](./op2.png)
 
 #### **Output 3:**
 
-!\[Output 3\](file:///C:/Users/vikam/Downloads/op3.png)
+![Output 3](./op3.png)
 
 #### **Output 4:**
 
-!\[Output 4\](file:///C:/Users/vikam/Downloads/op4.png)
+![Output 4](./op4.png)
 
 ---
 
