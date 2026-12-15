@@ -6,11 +6,10 @@
 
 ## **Student Details**
 
-**Name:** Manoj kumar S
+**Name:** Vikamuhan Reddy
 
-**Registration Number:** 212223240082
+**Registration Number:** 212223240181
 
-**Date:** 07-12-2026
 
 ## **1. Aim**
 
