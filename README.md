@@ -147,12 +147,21 @@ else:
 
 ### **8. Output**
 
-The experiment produces two images per scene across three distinct scenes:
+#### **Output 1:**
 
-* **Original Captured Images (`captured_scene_1.jpg`, `_2.jpg`, `_3.jpg`):** Raw frames captured directly from the laptop webcam after a 5-second delay.
-* **YOLOv8 Output Images (`detected_scene_1.jpg`, `_2.jpg`, `_3.jpg`):** Annotated images displaying bounding boxes, detected object class names, and confidence scores.
+!\[Output 1\](file:///C:/Users/vikam/Downloads/op1.png)
 
-*(Paste your Jupyter Notebook output screenshots for Scene 1, Scene 2, and Scene 3 here)*
+#### **Output 2:**
+
+!\[Output 2\](file:///C:/Users/vikam/Downloads/op2.png)
+
+#### **Output 3:**
+
+!\[Output 3\](file:///C:/Users/vikam/Downloads/op3.png)
+
+#### **Output 4:**
+
+!\[Output 4\](file:///C:/Users/vikam/Downloads/op4.png)
 
 ---
 
